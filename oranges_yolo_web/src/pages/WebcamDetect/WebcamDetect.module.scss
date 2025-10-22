@@ -1,0 +1,217 @@
+// WebcamDetect/WebcamDetect.module.scss
+.webcam-detect-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+// 摄像头控制按钮容器
+.webcam-controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+//   margin-bottom: 0.5rem;
+}
+
+// 基础控制按钮样式（适配紫蓝背景）
+.control-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px);
+  color: white;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+// 关闭按钮特殊样式（红色系，区分功能）
+.control-btn.stop {
+  background: rgba(239, 71, 111, 0.3);
+  border-color: rgba(239, 71, 111, 0.4);
+  
+  &:hover {
+    background: rgba(239, 71, 111, 0.4);
+  }
+}
+
+// 捕获检测按钮特殊样式（延续主题紫蓝渐变）
+.control-btn.capture {
+  background: linear-gradient(45deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
+  border-color: rgba(255, 255, 255, 0.4);
+  
+  &:hover {
+    background: linear-gradient(45deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  }
+  
+  // 禁用状态样式（加载中）
+  &:disabled {
+    background: linear-gradient(45deg, rgba(102, 126, 234, 0.5), rgba(118, 75, 162, 0.5));
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+}
+
+// 摄像头视频+画布容器（相对定位，让画布覆盖在视频上）
+.webcam-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px; // 限制最大宽度，避免视频过大
+  height: fit-content;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.3); // 未开启摄像头时显示深色背景
+  aspect-ratio: 4 / 3; // 保持视频常见宽高比（4:3）
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+}
+
+// 摄像头视频样式（填充容器，保持比例）
+.webcam-feed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; // 覆盖容器，避免黑边（若视频比例与容器不一致会裁剪）
+}
+
+// 检测框画布样式（与视频重叠，同步大小）
+.overlay-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; // 画布不遮挡视频点击（若后续需交互可删除）
+}
+
+// 检测结果面板样式
+.predictions-panel {
+  width: 100%;
+  max-width: 600px;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  margin-top: 0.5rem;
+}
+
+// 结果面板标题
+.panel-title {
+  margin: 0 0 0.75rem 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+// 检测结果列表
+.pred-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+// 结果列表项
+.pred-item {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.6rem 1.2rem;
+  border-radius: 20px;
+  display: flex;
+  gap: 0.8rem;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
+
+// 结果类别标签
+.label {
+  font-weight: bold;
+  color: #f0f7ff; // 浅蓝白，适配背景
+}
+
+// 结果置信度
+.conf {
+  color: #ffd700; // 金色，突出置信度
+}
+// WebcamDetect/WebcamDetect.module.scss 新增
+.webcam-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+// 优化检测按钮样式（区分开始/停止状态）
+.control-btn.capture {
+  background: linear-gradient(45deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
+  
+  &:hover {
+    background: linear-gradient(45deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
+  }
+}
+
+// 停止检测时按钮样式（与关闭摄像头按钮区分）
+.control-btn.stop.detect-stop {
+  background: rgba(255, 152, 0, 0.3);
+  border-color: rgba(255, 152, 0, 0.4);
+  
+  &:hover {
+    background: rgba(255, 152, 0, 0.4);
+  }
+}
+
+// 响应式调整（移动端适配）
+@media (max-width: 768px) {
+  .webcam-container {
+    max-width: 100%;
+    aspect-ratio: 16 / 9; // 移动端更适合16:9比例
+  }
+  
+  .predictions-panel {
+    max-width: 100%;
+    padding: 0.8rem 1rem;
+  }
+  
+  .control-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+  
+  .pred-item {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+}

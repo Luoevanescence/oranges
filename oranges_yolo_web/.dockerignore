@@ -1,0 +1,18 @@
+# 版本控制文件
+.git/
+.gitignore
+
+# 依赖目录（Docker 内会重新安装，无需复制）
+node_modules/
+
+# 构建缓存和日志
+npm-debug.log
+yarn-error.log
+.cache/
+
+# 环境变量文件（若包含敏感配置）
+.env
+
+# 本地构建产物（Docker 内会重新构建，避免冲突）
+build/
+ENV_CONFIG.md

@@ -1,0 +1,42 @@
+# 1. Git
+.git
+.gitignore
+
+# 2. Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.wheel_cache/
+pip-wheel-metadata/
+
+# 3. 虚拟环境（很多人把 venv 建在项目里）
+venv/
+env/
+.venv/
+
+# 4. IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 5. 运行时产生的目录（容器内会再建）
+tmp_uploads/
+tmp_videos/
+static/pred_results/
+static/video_results/
+*.log
+
+# 6. OS 垃圾
+.DS_Store
+Thumbs.db
+
+# 7. Docker 自身
+Dockerfile
+docker-compose*.yml
+.dockerignore

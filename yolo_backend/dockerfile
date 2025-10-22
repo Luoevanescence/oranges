@@ -1,0 +1,33 @@
+# 官方 slim 镜像
+FROM python:3.8-slim
+
+# 1. 换 Debian 源 + 装系统依赖（合并 1 层）
+RUN sed -i 's@http://deb.debian.org@https://mirrors.aliyun.com@g' /etc/apt/sources.list.d/debian.sources && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends \
+        libgl1-mesa-glx libglib2.0-0 libsm6 libxext6 libxrender-dev libgomp1 \
+        ffmpeg wget ca-certificates && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+
+# 2. 工作目录
+WORKDIR /usr/src/app
+
+# 3. 先复制依赖 → 利用缓存
+COPY requirements.txt .
+
+# 4. 换 pip 国内源 & 安装（**去掉 hash 校验**）
+RUN pip install -i https://pypi.tuna.tsinghua.edu.cn/simple --no-cache-dir --upgrade pip && \
+    pip install -i https://pypi.tuna.tsinghua.edu.cn/simple --no-cache-dir -r requirements.txt
+
+# 5. 复制源码
+COPY . .
+
+# 6. 运行时目录可写
+RUN mkdir -p static/pred_results static/video_results tmp_uploads tmp_videos
+
+# 7. 暴露端口
+EXPOSE 8080
+
+# 8. 入口
+CMD ["python", "start.py"]

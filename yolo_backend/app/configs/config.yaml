@@ -1,0 +1,24 @@
+# 模型路径指向新位置
+model_dir: app/resources/weights/best.pt
+model_conf_threshold: 0.3
+model_iou_threshold: 0.45
+
+# 服务器
+host: 0.0.0.0
+port: 8080
+reload: true
+
+# 静态/上传目录
+static_dir: app/static
+upload_dir: app/tmp_uploads
+pred_dir: app/static/pred_results
+# 视频
+video_dir: app/tmp_videos        # 存放上传原视频
+video_out_dir: app/static/video_results   # 带框结果
+allowed_video_ext: ["mp4", "avi", "mov", "mkv"]
+
+# CORS
+cors_origins:
+  - http://localhost:3000
+  - http://localhost:50420
+  - "*"

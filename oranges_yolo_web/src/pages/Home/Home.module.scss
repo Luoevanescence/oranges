@@ -1,0 +1,94 @@
+// Home/Home.module.scss
+.home-container {
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+// 优化后的标题样式：增强视觉层次+适配跳动动画
+.neon-title {
+  font-size: 2.5rem;
+  font-weight: 700; // 加粗字体，增强醒目度
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: 0.08em; // 加宽字距，避免文字跳动时重叠
+  // 文字颜色：浅青蓝+荧光感，与紫蓝背景形成强对比但不刺眼
+  color: rgba(255, 255, 255, 0.98); 
+  // 双层阴影：内层浅阴影增强文字边界，外层蓝紫阴影呼应背景
+  text-shadow: 
+    0 0 2px rgba(255, 255, 255, 0.9), // 内层白光阴影，提升通透感
+    0 0 2px rgba(255, 255, 255, 0.8), // 中层青蓝阴影，强化主题色
+    0 0 2px rgba(102, 126, 234, 0.6); // 外层紫蓝阴影，呼应背景渐变
+  // 防止动画过程中文字溢出
+  max-width: 100%;
+  overflow: hidden;
+}
+.tab-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+// 修复tab按钮类名引用（原代码用.tab-bar button，与模块化风格统一）
+.tab-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.tab-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.tab-btn.active {
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  font-weight: bold;
+}
+
+.content-card {
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  border-radius: 20px;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+
+@media (max-width: 768px) {
+  .home-container {
+    padding: 1rem;
+  }
+  
+  .neon-title {
+    font-size: 2rem;
+    letter-spacing: 0.03em;
+  }
+   // 移动端单个文字跳动幅度减小，避免过于夸张
+  .BouncingChar {
+    --bounce-height: 6px; // 自定义跳动高度变量
+  }
+  
+  .content-card {
+    padding: 1rem;
+  }
+}
+
+
